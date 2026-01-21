@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Alex Morgan - AI Researcher</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function ResearcherPortfolio() {
+      const [activeSection, setActiveSection] = useState('about');
+
+      const scrollToSection = (sectionId) => {
+        setActiveSection(sectionId);
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      const MailIcon = () => (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect width="20" height="16" x="2" y="4" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+      );
+
+      const GithubIcon = () => (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+          <path d="M9 18c-4.51 2-5-2-7-2"/>
+        </svg>
+      );
+
+      const LinkedinIcon = () => (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect width="4" height="12" x="2" y="9"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+      );
+
+      const TwitterIcon = () => (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+        </svg>
+      );
+
+      const FileTextIcon = () => (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+          <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+          <path d="M10 9H8"/>
+          <path d="M16 13H8"/>
+          <path d="M16 17H8"/>
+        </svg>
+      );
+
+      const ExternalLinkIcon = () => (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M15 3h6v6"/>
+          <path d="M10 14 21 3"/>
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        </svg>
+      );
+
+      return (
+        <div className="min-h-screen bg-zinc-900 text-stone-200">
+          {/* Navigation */}
+          <nav className="fixed top-0 w-full bg-zinc-900/95 backdrop-blur-sm border-b border-zinc-800 z-50">
+            <div className="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
+              <h1 className="text-xl font-light tracking-wide">Dr. Alex Morgan</h1>
+              <div className="flex gap-8">
+                {['about', 'research', 'cv'].map((section) => (
+                  <button
+                    key={section}
+                    onClick={() => scrollToSection(section)}
+                    className={`text-sm uppercase tracking-wider transition-colors ${
+                      activeSection === section ? 'text-stone-200' : 'text-stone-500 hover:text-stone-300'
+                    }`}
+                  >
+                    {section === 'cv' ? 'CV' : section}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </nav>
+
+          {/* Hero Section */}
+          <section className="pt-32 pb-20 px-6">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-5xl font-light mb-4 tracking-tight">Alex Morgan</h2>
+              <p className="text-2xl text-stone-400 font-light mb-6">PhD Researcher in Artificial Intelligence</p>
+              <p className="text-lg text-stone-400 max-w-2xl font-light leading-relaxed">
+                Exploring the frontiers of machine learning, neural architectures, and AI safety
+              </p>
+            </div>
+          </section>
+
+          {/* About Section */}
+          <section id="about" className="py-20 px-6 bg-zinc-800/30">
+            <div className="max-w-4xl mx-auto">
+              <h3 className="text-3xl font-light mb-8 tracking-tight">About</h3>
+              <div className="space-y-6 text-stone-300 leading-relaxed">
+                <p>
+                  I am a PhD researcher specializing in artificial intelligence and machine learning, with a focus on developing robust and interpretable neural network architectures. My work sits at the intersection of deep learning theory, AI safety, and practical applications in natural language processing.
+                </p>
+                <p>
+                  Currently, I investigate methods for improving the reliability and transparency of large language models, exploring techniques in mechanistic interpretability, alignment, and efficient training paradigms. My research aims to bridge the gap between theoretical understanding and real-world deployment of AI systems.
+                </p>
+                <p>
+                  Prior to my doctoral studies, I worked as a machine learning engineer at several technology companies, where I developed production ML systems and gained firsthand experience with the challenges of scaling AI solutions.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Research & Publications Section */}
+          <section id="research" className="py-20 px-6">
+            <div className="max-w-4xl mx-auto">
+              <h3 className="text-3xl font-light mb-12 tracking-tight">Research & Publications</h3>
+              
+              {/* Research Interests */}
+              <div className="mb-16">
+                <h4 className="text-xl font-light mb-6 text-stone-300">Research Interests</h4>
+                <div className="flex flex-wrap gap-3">
+                  {['Mechanistic Interpretability', 'AI Safety & Alignment', 'Large Language Models', 
+                    'Neural Architecture Search', 'Efficient Training Methods', 'Robustness & Generalization'].map((interest) => (
+                    <span key={interest} className="px-4 py-2 bg-zinc-800 text-stone-300 text-sm rounded-full border border-zinc-700">
+                      {interest}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Publications */}
+              <div>
+                <h4 className="text-xl font-light mb-8 text-stone-300">Selected Publications</h4>
+                <div className="space-y-8">
+                  {[
+                    {
+                      title: "Interpretable Attention Mechanisms in Transformer Architectures",
+                      authors: "Morgan, A., Chen, L., & Patel, R.",
+                      venue: "NeurIPS 2024",
+                      description: "We propose a novel method for decomposing attention patterns in large language models, enabling clearer understanding of information flow and decision-making processes."
+                    },
+                    {
+                      title: "Scaling Laws for Neural Network Robustness",
+                      authors: "Morgan, A. & Thompson, K.",
+                      venue: "ICML 2024",
+                      description: "An empirical investigation into how model robustness scales with compute, data, and architectural choices across diverse domains."
+                    },
+                    {
+                      title: "Efficient Fine-tuning via Sparse Adaptation Layers",
+                      authors: "Zhang, M., Morgan, A., & Williams, S.",
+                      venue: "ICLR 2023",
+                      description: "We introduce a parameter-efficient fine-tuning approach that achieves competitive performance while reducing computational requirements by 40%."
+                    }
+                  ].map((paper, index) => (
+                    <div key={index} className="border-l-2 border-zinc-700 pl-6 py-2">
+                      <h5 className="text-lg font-normal mb-2 text-stone-200">{paper.title}</h5>
+                      <p className="text-sm text-stone-400 mb-2">{paper.authors}</p>
+                      <p className="text-sm text-stone-500 mb-3 italic">{paper.venue}</p>
+                      <p className="text-stone-300 text-sm leading-relaxed">{paper.description}</p>
+                      <div className="mt-3 flex gap-4">
+                        <button className="text-xs text-stone-400 hover:text-stone-200 transition-colors flex items-center gap-1">
+                          <FileTextIcon /> Paper
+                        </button>
+                        <button className="text-xs text-stone-400 hover:text-stone-200 transition-colors flex items-center gap-1">
+                          <ExternalLinkIcon /> Code
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* CV Section */}
+          <section id="cv" className="py-20 px-6 bg-zinc-800/30">
+            <div className="max-w-4xl mx-auto">
+              <h3 className="text-3xl font-light mb-12 tracking-tight">Curriculum Vitae</h3>
+              
+              {/* Education */}
+              <div className="mb-12">
+                <h4 className="text-xl font-light mb-6 text-stone-300">Education</h4>
+                <div className="space-y-6">
+                  <div>
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <h5 className="text-lg font-normal text-stone-200">PhD in Computer Science</h5>
+                        <p className="text-stone-400">Stanford University</p>
+                      </div>
+                      <span className="text-sm text-stone-500">2021 - Present</span>
+                    </div>
+                    <p className="text-stone-300 text-sm">Focus: Artificial Intelligence and Machine Learning</p>
+                  </div>
+                  <div>
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <h5 className="text-lg font-normal text-stone-200">MSc in Artificial Intelligence</h5>
+                        <p className="text-stone-400">Massachusetts Institute of Technology</p>
+                      </div>
+                      <span className="text-sm text-stone-500">2019 - 2021</span>
+                    </div>
+                    <p className="text-stone-300 text-sm">Thesis: Neural Network Optimization in Low-Resource Settings</p>
+                  </div>
+                  <div>
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <h5 className="text-lg font-normal text-stone-200">BSc in Computer Science</h5>
+                        <p className="text-stone-400">University of California, Berkeley</p>
+                      </div>
+                      <span className="text-sm text-stone-500">2015 - 2019</span>
+                    </div>
+                    <p className="text-stone-300 text-sm">Summa Cum Laude, Honors in Computer Science</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Experience */}
+              <div className="mb-12">
+                <h4 className="text-xl font-light mb-6 text-stone-300">Experience</h4>
+                <div className="space-y-6">
+                  <div>
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <h5 className="text-lg font-normal text-stone-200">Research Intern</h5>
+                        <p className="text-stone-400">Anthropic</p>
+                      </div>
+                      <span className="text-sm text-stone-500">Summer 2024</span>
+                    </div>
+                    <p className="text-stone-300 text-sm">Worked on interpretability research for large language models, developing new visualization techniques for understanding model behavior.</p>
+                  </div>
+                  <div>
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <h5 className="text-lg font-normal text-stone-200">Machine Learning Engineer</h5>
+                        <p className="text-stone-400">DeepMind (via contract)</p>
+                      </div>
+                      <span className="text-sm text-stone-500">2020 - 2021</span>
+                    </div>
+                    <p className="text-stone-300 text-sm">Developed reinforcement learning algorithms for complex control tasks and contributed to scaling infrastructure for large-scale experiments.</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Skills */}
+              <div>
+                <h4 className="text-xl font-light mb-6 text-stone-300">Technical Skills</h4>
+                <div className="grid grid-cols-2 gap-6">
+                  <div>
+                    <h5 className="text-sm uppercase tracking-wider text-stone-400 mb-3">Programming</h5>
+                    <p className="text-stone-300 text-sm">Python, PyTorch, JAX, TensorFlow, C++, CUDA</p>
+                  </div>
+                  <div>
+                    <h5 className="text-sm uppercase tracking-wider text-stone-400 mb-3">Areas of Expertise</h5>
+                    <p className="text-stone-300 text-sm">Deep Learning, NLP, Reinforcement Learning, Model Interpretability</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="py-12 px-6 border-t border-zinc-800">
+            <div className="max-w-4xl mx-auto">
+              <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div className="flex gap-6">
+                  <a href="mailto:alex.morgan@university.edu" className="text-stone-400 hover:text-stone-200 transition-colors">
+                    <MailIcon />
+                  </a>
+                  <a href="#" className="text-stone-400 hover:text-stone-200 transition-colors">
+                    <GithubIcon />
+                  </a>
+                  <a href="#" className="text-stone-400 hover:text-stone-200 transition-colors">
+                    <LinkedinIcon />
+                  </a>
+                  <a href="#" className="text-stone-400 hover:text-stone-200 transition-colors">
+                    <TwitterIcon />
+                  </a>
+                </div>
+                <p className="text-sm text-stone-500">© 2024 Alex Morgan. All rights reserved.</p>
+              </div>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    ReactDOM.render(<ResearcherPortfolio />, document.getElementById('root'));
+  </script>
+</body>
+</html>
